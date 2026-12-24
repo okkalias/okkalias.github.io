@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+  --color-ink: #09090b;
+  --color-panel: #111114;
+  --color-paper: #f4f4f5;
+  --color-mist: #a1a1aa;
+  --color-dim: #6e6e78;
+  --color-bronze: #c8a97e;
+  --color-line: rgb(244 244 245 / 0.16);
+  --ease-calm: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  body { @apply bg-ink font-sans text-paper antialiased; }
+  button, summary { cursor: pointer; }
+  ::selection { background: var(--color-bronze); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 4px; }
+}
+
+@utility shell {
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+@utility display {
+  font-weight: 500;
+  font-size: clamp(44px, 6.4vw, 104px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+@utility btn {
+  border-radius: 6px;
+  background: var(--color-bronze);
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background 0.4s;
+  &:hover { background: var(--color-paper); }
+}
+
+/* Kaydırdıkça aydınlanan manifesto metni: --p, 0–110 arası */
+@utility sweep {
+  background-image: linear-gradient(90deg, #f4f4f5 calc(var(--p, 110) * 1%), #62626b calc(var(--p, 110) * 1% + 10%));
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Açılış: amblem çizilir, dolar ve menüdeki yerine süzülür (2,6 sn) ---------- */
+.intro{visibility:hidden;animation:ivis 2.6s linear both}.curt{opacity:0;animation:curt 2.6s linear both}
+.intro svg{position:absolute;left:0;top:0;width:160px;height:auto;transform-origin:0 0;transform:translate(max(clamp(20px,4vw,56px),calc(50vw - 704px)),25px) scale(.2125);animation:fly 2.6s linear both}
+.intro path{stroke:currentColor;stroke-width:6;stroke-dasharray:1;animation:draw 1.25s cubic-bezier(.65,0,.25,1) both,lit .6s 1s cubic-bezier(.4,0,.2,1) both}
+.navlogo svg{animation:nl 2.6s linear both}
+@keyframes ivis{0%,99%{visibility:visible}}
+@keyframes curt{0%,62%{opacity:1}88%{opacity:0}}
+@keyframes nl{0%,98%{opacity:0}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes lit{from{fill-opacity:0}}
+@keyframes fly{0%{transform:translate(calc(50vw - 80px),calc(min(50vh,450px) - 81px)) scale(1)}60%{transform:translate(calc(50vw - 80px),calc(min(50vh,450px) - 81px)) scale(1);animation-timing-function:cubic-bezier(.76,0,.18,1)}}
+
+/* ---------- Menü: kayan cam vurgu (bkz. navPill.ts) ve telefonda açılan panel ---------- */
+.nl{position:relative;padding:8px 16px;border-radius:8px;transition:color .3s}.nl:hover,.nl[aria-current]{color:#fff}
+.navpill{position:absolute;left:0;top:50%;height:36px;margin-top:-18px;border-radius:8px;opacity:0;pointer-events:none;background:linear-gradient(180deg,rgba(244,244,245,.2),rgba(244,244,245,.08));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .55s cubic-bezier(.16,1,.3,1),width .55s cubic-bezier(.16,1,.3,1),opacity .35s}
+.navcta{border-radius:8px;background:#F4F4F5;color:#09090B;font-weight:600;transition:background .3s}.navcta:hover{background:#C8A97E;color:#09090B}
+.sheet{position:relative;margin:2px 8px 0;border-radius:16px;padding:8px 20px 20px;transform-origin:50% 0;animation:sheet .5s cubic-bezier(.16,1,.3,1) backwards}.sheet.glass{--gt:.72;--gb:22px}
+.sheet a{animation:item .6s cubic-bezier(.16,1,.3,1) backwards}.sheet a:nth-child(1){animation-delay:.06s}.sheet a:nth-child(2){animation-delay:.11s}.sheet a:nth-child(3){animation-delay:.16s}.sheet a:nth-child(n+4){animation-delay:.2s}
+@media(max-width:1023.9px){.glass.navglass{top:9px;bottom:9px;border-radius:13px}.brand{font-size:16px;gap:10px}.sheet{margin-top:-3px;padding:4px 18px 14px;border-radius:14px}}
+@media(max-width:350px){.hb.hb{padding-left:15px!important;padding-right:15px!important;font-size:14px!important}}
+.ib{display:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:none;color:#F4F4F5;cursor:pointer}
+.bars{position:relative;width:22px;height:10px}.bars::before,.bars::after{content:"";position:absolute;left:0;width:100%;height:1.75px;border-radius:1px;background:currentColor;transition:transform .45s cubic-bezier(.16,1,.3,1)}.bars::before{top:0}.bars::after{bottom:0}
+[aria-expanded=true]>.bars::before{transform:translateY(4.125px) rotate(45deg)}[aria-expanded=true]>.bars::after{transform:translateY(-4.125px) rotate(-45deg)}
+@media(max-width:1023.9px){.ib{display:flex}.ib:last-child{margin-right:-8px}a.navcta{display:none}}
+@keyframes sheet{from{opacity:0;transform:translateY(-10px) scale(.985)}}
+@keyframes item{from{opacity:0;transform:translateY(10px)}}
+
+/* ---------- Sıvı cam: menü, girişteki ikinci düğme, çekmecedeki Kapat (bkz. glass.ts) ---------- */
+.glass{--gb:7px;--gt:.2;background:linear-gradient(180deg,rgba(244,244,245,.09),rgba(244,244,245,.02) 55%,rgba(244,244,245,.05)),rgba(9,9,11,var(--gt));-webkit-backdrop-filter:blur(var(--gb)) saturate(1.35);backdrop-filter:blur(var(--gb)) saturate(1.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 30px -12px rgba(0,0,0,.55);transition:background-color .5s,color .4s}
+.glass[data-lens]{--gb:1.5px;-webkit-backdrop-filter:blur(var(--gb)) var(--lens) saturate(1.35);backdrop-filter:blur(var(--gb)) var(--lens) saturate(1.35)}
+.glass::before{content:"";position:absolute;inset:0;padding:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(var(--ga,120deg),rgba(255,255,255,.62),rgba(255,255,255,.1) 32%,rgba(255,255,255,.07) 66%,rgba(255,255,255,.4));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.navglass{position:absolute;top:6px;bottom:6px;left:calc(clamp(20px,4vw,56px) - clamp(12px,1.6vw,22px));right:calc(clamp(20px,4vw,56px) - clamp(12px,1.6vw,22px));border-radius:14px}
+.navglass.solid{--gt:.62;--gb:12px}.navglass.solid[data-lens]{--gb:5px}
+a.glass,button.glass{--gt:0;background-image:linear-gradient(180deg,rgba(244,244,245,.2),rgba(244,244,245,.07) 55%,rgba(244,244,245,.13))}
+button.glass{--gt:.42}
+a.glass:hover,button.glass:hover{background-color:rgba(244,244,245,.08);color:#C8A97E}
+@media(prefers-reduced-transparency:reduce){.glass,a.glass,button.glass{--gt:.94}}
+
+/* ---------- Konum krokisi: --q (0–1) bölüm ekrana girince ilerler ---------- */
+.mz{transform-origin:764px 460px;transform:scale(calc(1.3 - .3*var(--q,1)))}
+.mr path{stroke-dasharray:1 1}
+.m3 path{stroke-dashoffset:calc(1 - clamp(0,var(--q,1)/.35,1))}.m4 path{stroke-dashoffset:calc(1 - clamp(0,(var(--q,1) - .12)/.5,1))}.m2 path{stroke-dashoffset:calc(1 - clamp(0,(var(--q,1) - .3)/.4,1))}.m2{opacity:clamp(0,calc((var(--q,1) - .3)/.05),1)}.m1{opacity:clamp(0,calc((var(--q,1) - .35)/.35),1)}
+.ml{opacity:clamp(0,calc((var(--q,1) - .55)/.2),1)}
+.mp{transform-origin:764px 460px;opacity:clamp(0,calc((var(--q,1) - .66)/.1),1);transform:scale(clamp(0,calc((var(--q,1) - .66)/.2),1))}
+.ping{transform-origin:764px 460px;opacity:0;animation:ping 3.6s cubic-bezier(.2,.6,.3,1) infinite}.pb{animation-delay:1.8s}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro, .intro *, .navlogo svg, .ping, .sheet, .sheet a { animation: none !important; }
+}
