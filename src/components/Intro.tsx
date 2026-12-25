@@ -4,7 +4,7 @@ import { Logo } from './Logo'
 /** Açılış oturumda bir kez oynar; animasyonun kendisi index.css içinde. */
 const KEY = 'okkali-intro'
 function seen() { try { return sessionStorage.getItem(KEY) === '1' } catch { return false } }
-export const introPlays = !seen() && !matchMedia('(prefers-reduced-motion: reduce)').matches
+export const introPlays = typeof window !== 'undefined' && !seen() && !matchMedia('(prefers-reduced-motion: reduce)').matches
 /** Hero animasyonları amblem menüye uçarken başlar */
 export const introDelay = introPlays ? 1.8 : 0
 

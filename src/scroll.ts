@@ -20,7 +20,7 @@ export const travelTo = motionValue('')
 let raf = 0
 const stopTravel = () => { cancelAnimationFrame(raf); travelTo.set('') }
 // Kullanıcı araya girerse geçiş biter
-for (const e of ['wheel', 'touchstart'] as const) window.addEventListener(e, stopTravel, { passive: true })
+if (typeof window !== 'undefined') for (const e of ['wheel', 'touchstart'] as const) window.addEventListener(e, stopTravel, { passive: true })
 
 /**
  * Sabit duran bölümlerin ([data-pin]) kaydırma payı. Menüyle geçerken bu pay atlanır:

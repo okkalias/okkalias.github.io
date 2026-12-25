@@ -4,13 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#09090B" />
-    <meta name="description" content="OKKALI A.Ş. — Gayrimenkul, inşaat, mimarlık, otomotiv ve sigorta. Yenimahalle / Ankara." />
+    <meta name="description" content="OKKALI A.Ş., Ankara Yenimahalle merkezli şirket. Gayrimenkul alım-satım, kat karşılığı, inşaat, kentsel dönüşüm, mimarlık, otomotiv ve sigorta." />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="OKKALI A.Ş." />
     <link rel="manifest" href="/site.webmanifest" />
-    <title>OKKALI A.Ş. — Çok Yönlü Değer. Tek Çatı.</title>
+    <title>OKKALI A.Ş. | Gayrimenkul, İnşaat ve Mimarlık – Ankara</title>
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
     <!-- Paylaşım kartı: .env içindeki VITE_SITE_URL dolunca çalışır -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
@@ -18,7 +19,8 @@
     <meta property="og:title" content="OKKALI A.Ş. — Çok Yönlü Değer. Tek Çatı." />
     <meta property="og:description" content="Gayrimenkul, inşaat, mimarlık, otomotiv ve sigorta. Yenimahalle / Ankara." />
     <meta property="og:url" content="%VITE_SITE_URL%/" />
-    <meta property="og:image" content="%VITE_SITE_URL%/og.jpg" />
+    <meta property="og:image" content="%VITE_SITE_URL%/og.jpg?v=2" />
+    <meta property="og:image:alt" content="OKKALI A.Ş. logosu" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -26,6 +28,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" />
+    <!-- Derlemede eklenen hazır metin, React açılana kadar gizli durur; JavaScript kapalıysa görünür -->
+    <style>.onyazi{visibility:hidden}</style>
+    <noscript><style>.onyazi{visibility:visible}.onyazi :not(svg *){opacity:1!important;transform:none!important}.onyazi #konum{--q:1!important}.onyazi h2{--p:110!important}</style></noscript>
   </head>
   <body>
     <div id="root"></div>
