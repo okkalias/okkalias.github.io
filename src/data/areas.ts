@@ -19,9 +19,9 @@ export const areas: Area[] = [
   },
   {
     no: '02', title: 'İnşaat', image: './img/insaat.webp', position: '50% 50%',
-    short: 'Yapı, taahhüt, kentsel dönüşüm ve proje uygulama.',
-    scope: 'Yapı ve taahhüt işlerinin, kentsel dönüşüm projelerinin ve uygulama süreçlerinin tek elden yürütülmesi.',
-    services: ['Yapı ve taahhüt', 'Kentsel dönüşüm', 'Proje uygulama'],
+    short: 'Yapı, taahhüt ve proje uygulama.',
+    scope: 'Yapı ve taahhüt işlerinin ve proje uygulama süreçlerinin tek elden yürütülmesi.',
+    services: ['Yapı ve taahhüt', 'Proje uygulama'],
   },
   {
     no: '03', title: 'Mimarlık', image: './img/mimarlik.webp', position: '50% 50%',
