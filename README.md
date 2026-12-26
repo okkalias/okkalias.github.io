@@ -23,8 +23,8 @@ E-posta adresi belli olunca `src/data/areas.ts` içindeki `contact.email` alanı
 - Renk ve tipografi değişkenleri: `src/index.css` içindeki `@theme`
 - Amblem: `src/components/Logo.tsx` ve `public/logo.svg` (150 px görselden yeniden çizildi; elinizde özgün vektör varsa onunla değiştirin)
 - Konum krokisi elle çizilmiş bir şemadır, ölçekli harita değildir (`Location.tsx`).
-- Canlı cephe: `src/facade.ts` (WebGL2, kütüphanesiz). Fotoğraf geçişi: `src/photoSwap.ts`. Sıvı cam yüzeyler: `src/glass.ts`. Menüdeki kayan vurgu: `src/navPill.ts`.
-- Görseller: `public/img`. `hero.webp` 3B render'dır. Alan görselleri Unsplash stok fotoğraflarıdır (Unsplash License, https://unsplash.com/license); OKKALI A.Ş. projesi değildir:
+- Girişteki amblem: `src/components/HeroEmblem.tsx`, animasyonu `src/index.css` (`.herokol`). Fotoğraf geçişi: `src/photoSwap.ts`. Sıvı cam yüzeyler: `src/glass.ts`. Menüdeki kayan vurgu: `src/navPill.ts`.
+- Görseller: `public/img`. Alan görselleri Unsplash stok fotoğraflarıdır (Unsplash License, https://unsplash.com/license); OKKALI A.Ş. projesi değildir:
   - emlak: https://unsplash.com/photos/4453DIQWtsQ (soldaki gökyüzü genişletildi)
   - insaat: https://unsplash.com/photos/a7xke_rxZRs
   - mimarlik: https://unsplash.com/photos/vIbxvHj9m9g

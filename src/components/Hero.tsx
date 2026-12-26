@@ -1,37 +1,29 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useRef } from 'react'
-import { mountFacade } from '../facade'
 import { mountGlass } from '../glass'
 import { scrollToId } from '../scroll'
+import { HeroEmblem } from './HeroEmblem'
 import { introDelay } from './Intro'
 import { MaskLine, calm } from './motion'
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null)
-  const still = useRef<HTMLImageElement>(null)
-  const live = useRef<HTMLCanvasElement>(null)
   const ask = useRef<HTMLAnchorElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '14%'])
 
-  // Sabit görselin üstüne canlı 3B cephe; "Hareketi Azalt" açıksa ya da WebGL yoksa görsel kalır
-  useEffect(() => {
-    if (!reduce && live.current && still.current) return mountFacade(live.current, still.current)
-  }, [reduce])
-
   useEffect(() => mountGlass([ask.current!]), [])
 
   return (
     <section id="ust" ref={ref} className="relative flex h-svh min-h-[600px] items-end overflow-hidden">
-      <div className="absolute inset-0 bottom-[3px] overflow-hidden">
-        <motion.div style={{ y: reduce ? 0 : y }} className="absolute top-[-4%] left-0 h-[112%] w-full">
-          <img ref={still} src="./img/hero.webp" alt="Gece ışığında dalgalanan, yatay kanatlı modern bir cephe" className="size-full object-cover object-[62%_30%] lg:object-[40%_30%]" />
-          <canvas key={String(reduce)} ref={live} aria-hidden className="absolute inset-0 size-full opacity-0 transition-opacity duration-1000" />
+      {/* Zemin: sağdan taşan büyük amblem, üstten vuran yumuşak ışık */}
+      <motion.div aria-hidden style={{ y: reduce ? 0 : y }} className="absolute inset-0 bg-[radial-gradient(70%_80%_at_78%_12%,#26262b_0%,#141417_45%,#09090B_85%)]">
+        <motion.div initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.8, delay: introDelay, ease: calm }}>
+          <HeroEmblem />
         </motion.div>
-      </div>
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(120%_90%_at_72%_40%,rgba(9,9,11,0)_35%,rgba(9,9,11,.72)_100%),linear-gradient(180deg,rgba(9,9,11,.5)_0%,rgba(9,9,11,0)_24%,rgba(9,9,11,.12)_46%,rgba(9,9,11,.5)_72%,#09090B_98%)]" />
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,9,11,0)_40%,rgba(9,9,11,.62)_64%)] lg:hidden" />
+      </motion.div>
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,9,11,0)_45%,rgba(9,9,11,.6)_72%,#09090B_98%)]" />
       <div className="shell relative w-full pb-[clamp(32px,5vh,56px)]">
         <h1 className="font-medium">
           <MaskLine delay={introDelay} className="text-[clamp(min(54px,15vw),11.6vw,196px)] leading-[.98] font-semibold tracking-[-.035em] [word-spacing:.1em] whitespace-nowrap">OKKALI A.Ş.</MaskLine>

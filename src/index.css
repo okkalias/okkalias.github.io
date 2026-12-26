@@ -96,6 +96,13 @@ a.glass:hover,button.glass:hover{background-color:rgba(244,244,245,.08);color:#C
 .ping{transform-origin:764px 460px;opacity:0;animation:ping 3.6s cubic-bezier(.2,.6,.3,1) infinite}.pb{animation-delay:1.8s}
 @keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(3);opacity:0}}
 
+/* ---------- Giriş amblemi: kontur çizilir, altın kol uzanır, sonra 9 saniyede bir ışık geçer ---------- */
+.herokol>path{stroke-dasharray:1;animation:draw 2s var(--d,0s) cubic-bezier(.65,0,.25,1) both,lit 1.4s calc(var(--d,0s) + .9s) cubic-bezier(.4,0,.2,1) both}
+.herokol>path:nth-of-type(2){display:none}
+.kolyol{stroke-dasharray:1;animation:draw 1.7s calc(var(--d,0s) + .7s) cubic-bezier(.65,0,.2,1) both}
+.kolisik{animation:kolisik 9s calc(var(--d,0s) + 3s) cubic-bezier(.45,0,.4,1) infinite}
+@keyframes kolisik{0%{transform:translateY(0)}34%,100%{transform:translateY(960px)}}
+
 @media (prefers-reduced-motion: reduce) {
-  .intro, .intro *, .navlogo svg, .ping, .sheet, .sheet a { animation: none !important; }
+  .herokol path, .kolisik, .intro, .intro *, .navlogo svg, .ping, .sheet, .sheet a { animation: none !important; }
 }

@@ -22,10 +22,7 @@ export function Approach() {
           ))}
         </div>
       </div>
-      <div aria-hidden className="absolute inset-0">
-        <img src="./img/hero.webp" alt="" loading="lazy" className="size-full object-cover object-[20%_60%] opacity-30" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#09090B_0%,rgba(9,9,11,.25)_38%,rgba(9,9,11,.45)_66%,#09090B_100%)]" />
-      </div>
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_20%_45%,#1b1b1f_0%,#09090B_100%)]" />
     </section>
   )
 }
